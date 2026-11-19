@@ -2,6 +2,7 @@ include_recipe 'ros_buildfarm::security-patches'
 
 apt_update
 package 'docker.io'
+package 'docker-buildx'
 
 # Create a directory for the apt-daily-upgrade.timer.d override (doesn't exist by default)
 directory '/etc/systemd/system/apt-daily-upgrade.timer.d' do
@@ -81,6 +82,12 @@ agent_homedir = "/home/#{agent_username}"
 user agent_username do
   manage_home true
   comment 'Jenkins Agent User'
+end
+
+directory agent_homedir do
+  owner agent_username
+  group agent_username
+  mode '0750'
 end
 
 # Add agent user to the docker group to allow them to build and run docker

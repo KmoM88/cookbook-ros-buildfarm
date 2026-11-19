@@ -10,11 +10,17 @@ host_keys = data_bag_item('ros_buildfarm_host_keys', 'repo')[node.chef_environme
   file "/etc/ssh/ssh_host_#{type}_key" do
     content host_keys[type]['private']
     mode '0600'
+    notifies :restart, 'service[ssh]'
   end
   file "/etc/ssh/ssh_host_#{type}_key.pub" do
     content host_keys[type]['public']
     mode '0644'
+    notifies :restart, 'service[ssh]'
   end
+end
+
+service 'ssh' do
+  action [:enable, :start]
 end
 
 # Update attributes to get a "building repository" agent instead of a generic
@@ -25,6 +31,10 @@ node.default['ros_buildfarm']['agent']['labels'] = ['building_repository']
 include_recipe 'ros_buildfarm::agent'
 
 agent_username = node['ros_buildfarm']['agent']['agent_username']
+
+execute "loginctl enable-linger #{agent_username}" do
+  creates "/var/lib/systemd/linger/#{agent_username}"
+end
 
 # Create web root and web directories
 %w(/var/repos /var/repos/ubuntu).each do |dir|

@@ -1,6 +1,8 @@
 # Mitigate CVE-2026-43284 and CVE-2026-43500 (Dirty Frag)
 # https://ubuntu.com/blog/dirty-frag-linux-vulnerability-fixes-available
 # Blocks esp4, esp6, and rxrpc kernel modules until a patched kernel is deployed.
+directory '/etc/modprobe.d'
+
 file '/etc/modprobe.d/dirty-frag.conf' do
   content <<~EOF
     install esp4 /bin/false

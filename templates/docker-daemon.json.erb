@@ -1,5 +1,6 @@
 {
   <%= if not @registry_mirrors.empty? then %("registry-mirrors": [ ) + @registry_mirrors.map{|m| %("#{m}")}.join(", ") + " ],\n" end -%>
   <%= if @insecure_registries && !@insecure_registries.empty? then %("insecure-registries": [ ) + @insecure_registries.map{|r| %("#{r}")}.join(", ") + " ],\n" end -%>
+  "storage-driver": "overlay2",
   "seccomp-profile": "/etc/docker/seccomp/default-with-personality.json"
 }
