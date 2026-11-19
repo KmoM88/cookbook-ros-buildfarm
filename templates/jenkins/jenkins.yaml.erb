@@ -6,8 +6,8 @@ jenkins:
   mode: NORMAL
   nodeMonitors:
   - diskSpace:
-      freeSpaceThreshold: 20G
-      freeSpaceWarningThreshold: 40G
+      freeSpaceThreshold: "<%= @disk_space_free_threshold %>"
+      freeSpaceWarningThreshold: "<%= @disk_space_warning_threshold %>"
   numExecutors: 1
   projectNamingStrategy: "standard"
   quietPeriod: 5
@@ -116,8 +116,24 @@ unclassified:
     useTls: false
   pollSCM:
     pollingThreadCount: 10
+  globalDefaultFlowDurabilityLevel:
+    durabilityHint: "<%= @pipeline_durability_hint %>"
+<% if @pipeline_shared_lib_remote && !@pipeline_shared_lib_remote.empty? -%>
+  globalLibraries:
+    libraries:
+    - name: "ros-buildfarm-pipelines"
+      defaultVersion: "main"
+      implicit: false
+      allowVersionOverride: true
+      includeInChangesets: false
+      retriever:
+        modernSCM:
+          scm:
+            git:
+              remote: "<%= @pipeline_shared_lib_remote %>"
+<% end -%>
   timestamper:
-    allPipelines: false
+    allPipelines: <%= @timestamper_all_pipelines %>
     elapsedTimeFormat: "'<b>'HH:mm:ss.S'</b> '"
     systemTimeFormat: "'<b>'HH:mm:ss'</b> '"
   upstream:

@@ -53,7 +53,8 @@ end
 template '/etc/docker/daemon.json' do
   source 'docker-daemon.json.erb'
   variables Hash[
-    registry_mirrors: node['docker']['registry_mirrors']
+    registry_mirrors: node['docker']['registry_mirrors'],
+    insecure_registries: node['docker']['insecure_registries'],
   ]
   notifies :restart, 'service[docker]'
 end
@@ -71,6 +72,7 @@ end
 cron 'docker_disk_cleanup' do
   time :hourly
   command "/root/docker-disk-cleanup.sh"
+  action node['ros_buildfarm']['agent']['docker_disk_cleanup_cron'] ? :create : :delete
 end
 
 agent_username = node['ros_buildfarm']['agent']['agent_username']

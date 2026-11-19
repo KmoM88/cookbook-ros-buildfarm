@@ -48,3 +48,15 @@ default['jenkins']['block_api_endpoints'] = true
 # Flag to enable/disable Anubis
 # This only configures nginx assuming Anubis is running as a systemd unit named anubis@jenkins
 default['anubis']['socket'] = ''
+
+# Jenkins node monitor free disk space thresholds
+default['ros_buildfarm']['jenkins']['disk_space_free_threshold'] = '20G'
+default['ros_buildfarm']['jenkins']['disk_space_warning_threshold'] = '40G'
+
+# Pipeline execution defaults and optional Global Trusted Shared Library remote
+default['ros_buildfarm']['jenkins']['timestamper_all_pipelines'] = true
+default['ros_buildfarm']['jenkins']['pipeline_durability_hint'] = 'SURVIVABLE_NONATOMIC'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_remote'] = nil
+
+# Whether Jenkins enters quiet-down mode automatically on startup via init.groovy.d
+default['ros_buildfarm']['jenkins']['start_in_quiet_mode'] = true

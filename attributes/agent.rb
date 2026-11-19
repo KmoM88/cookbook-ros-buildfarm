@@ -35,3 +35,6 @@ default['ros_buildfarm']['agent']['jdk_version'] = 25
 
 # Prevents docker and containerd from getting updates and restarting mid build. See https://github.com/ros2/ci/issues/702
 default['ros_buildfarm']['unattended_upgrades']['package_blacklist'] = %w[docker.io containerd openjdk-]
+
+# Whether to install the hourly docker disk cleanup cron job on the agent
+default['ros_buildfarm']['agent']['docker_disk_cleanup_cron'] = true

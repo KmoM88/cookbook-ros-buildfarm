@@ -80,16 +80,22 @@ directory '/var/lib/jenkins/init.groovy.d' do
   group 'jenkins'
 end
 
-file '/var/lib/jenkins/init.groovy.d/03-start-quiet.groovy' do
-  content <<-GROOVY
+if node['ros_buildfarm']['jenkins']['start_in_quiet_mode']
+  file '/var/lib/jenkins/init.groovy.d/03-start-quiet.groovy' do
+    content <<-GROOVY
 import jenkins.model.*
 
 Jenkins.get().doQuietDown()
-  GROOVY
+    GROOVY
 
-  mode '0500'
-  owner 'jenkins'
-  group 'jenkins'
+    mode '0500'
+    owner 'jenkins'
+    group 'jenkins'
+  end
+else
+  file '/var/lib/jenkins/init.groovy.d/03-start-quiet.groovy' do
+    action :delete
+  end
 end
 
 
@@ -119,6 +125,11 @@ template '/var/lib/jenkins/jenkins.yaml' do
     ghprb_shared_secret: ghprb_credential['shared_secret'],
     ghprb_github_auth: node['ros_buildfarm']['jenkins']['ghprb_github_auth'],
     ghprb_manage_webhooks: node['ros_buildfarm']['jenkins']['ghprb_manage_webhooks'],
+    disk_space_free_threshold: node['ros_buildfarm']['jenkins']['disk_space_free_threshold'],
+    disk_space_warning_threshold: node['ros_buildfarm']['jenkins']['disk_space_warning_threshold'],
+    timestamper_all_pipelines: node['ros_buildfarm']['jenkins']['timestamper_all_pipelines'],
+    pipeline_durability_hint: node['ros_buildfarm']['jenkins']['pipeline_durability_hint'],
+    pipeline_shared_lib_remote: node['ros_buildfarm']['jenkins']['pipeline_shared_lib_remote'],
   ]
   sensitive true
   notifies :restart, 'service[jenkins]', :delayed
