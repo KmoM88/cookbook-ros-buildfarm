@@ -26,7 +26,7 @@ default['ros_buildfarm']['letsencrypt_enabled'] = false
 default['ros_buildfarm']['smtp'] = false
 
 # LTS version of Jenkins to install (https://www.jenkins.io/changelog-stable/)
-default['jenkins']['master']['version'] = '2.580.1'
+default['jenkins']['master']['version'] = '2.580.2'
 
 # JDK version to install
 default['jenkins']['master']['jdk_version'] = 25
@@ -48,3 +48,11 @@ default['jenkins']['block_api_endpoints'] = true
 # Flag to enable/disable Anubis
 # This only configures nginx assuming Anubis is running as a systemd unit named anubis@jenkins
 default['anubis']['socket'] = ''
+
+# Pipeline execution defaults and Global Trusted Shared Library settings
+default['ros_buildfarm']['jenkins']['timestamper_all_pipelines'] = true
+default['ros_buildfarm']['jenkins']['pipeline_durability_hint'] = 'SURVIVABLE_NONATOMIC'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_remote'] = 'https://github.com/KmoM88/ros-buildfarm-pipelines.git'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_version'] = 'main'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_path'] = 'pipeline-library'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_credentials_id'] = nil
