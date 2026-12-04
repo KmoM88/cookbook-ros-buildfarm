@@ -49,3 +49,12 @@ default['jenkins']['block_api_endpoints'] = true
 # /run/anubis/jenkins/instance.sock for the anubis@jenkins systemd unit. Required
 # when node['jenkins']['anubis'] is enabled: nginx proxies to it.
 default['anubis']['socket'] = ''
+
+# Pipeline execution defaults and Global Trusted Shared Library settings (staging/testfarm).
+default['ros_buildfarm']['jenkins']['timestamper_all_pipelines'] = true
+default['ros_buildfarm']['jenkins']['pipeline_durability_hint'] = 'SURVIVABLE_NONATOMIC'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_name'] = 'ros-buildfarm'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_remote'] = 'https://github.com/KmoM88/ros_buildfarm.git'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_version'] = 'testfarm/lyrical-ci-nightly-release-pipeline'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_path'] = 'pipeline-library'
+default['ros_buildfarm']['jenkins']['pipeline_shared_lib_credentials_id'] = nil
